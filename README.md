@@ -1,4 +1,4 @@
-# Smile Studio Dental
+# Healthy Dent — concept website
 
 Concept website by BRANTSY Production, with scroll-driven motion.
 
