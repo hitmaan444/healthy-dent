@@ -7,7 +7,8 @@
 <meta name="robots" content="noindex">
 <link href="https://db.onlinewebfonts.com/c/1cd1e7d71e048159076fd90b39846902?family=Open+Sauce+One" rel="stylesheet">
 <link href="https://db.onlinewebfonts.com/c/42acf9aa4a6dc2f2886a3f682e337ead?family=Open+Sauce+One+Bold" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<!-- Tailwind compiled ahead of time (tw.css) instead of the in-browser Tailwind script -->
+<link rel="stylesheet" href="tw.css">
 <style>
 html,body{margin:0;padding:0}
 body{font-family:'Open Sauce One',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
@@ -87,8 +88,8 @@ body{font-family:'Open Sauce One',-apple-system,BlinkMacSystemFont,sans-serif;-w
         <p class="text-xs md:text-sm font-semibold text-black">Restore missing teeth · ask for a quote</p>
       </div>
       <div class="rv flex gap-1.5 md:gap-2 flex-1 min-h-[140px] md:min-h-0">
-        <div class="flex-1 rounded-xl md:rounded-2xl overflow-hidden"><img id="i1" alt="Dental implant procedure" class="w-full h-full object-cover"></div>
-        <div class="flex-1 rounded-xl md:rounded-2xl overflow-hidden"><img id="i2" alt="Dental restoration" class="w-full h-full object-cover"></div>
+        <div class="flex-1 rounded-xl md:rounded-2xl overflow-hidden"><img id="i1" decoding="async" alt="Dental implant procedure" class="w-full h-full object-cover"></div>
+        <div class="flex-1 rounded-xl md:rounded-2xl overflow-hidden"><img id="i2" decoding="async" alt="Dental restoration" class="w-full h-full object-cover"></div>
       </div>
       <div class="rv rounded-xl md:rounded-2xl bg-zinc-200 p-5 md:p-7 flex items-end justify-between flex-[0.8] min-h-[160px] md:min-h-0">
         <div><p class="text-xs md:text-sm font-semibold text-black mb-2 md:mb-3">Consultation</p><h3 class="text-xl md:text-3xl font-bold text-black leading-6 md:leading-8">Dental<br>Restoration<br>Services</h3></div>
@@ -96,7 +97,7 @@ body{font-family:'Open Sauce One',-apple-system,BlinkMacSystemFont,sans-serif;-w
       </div>
     </div>
     <div class="rv rounded-xl md:rounded-2xl overflow-hidden relative min-h-[350px] md:min-h-0">
-      <img id="i3" alt="Smiling patient" class="w-full h-full object-cover">
+      <img id="i3" decoding="async" alt="Smiling patient" class="w-full h-full object-cover">
       <div class="absolute bottom-3 left-3 right-3 md:bottom-5 md:left-5 md:right-5 flex gap-1.5 md:gap-2">
         <div class="flex-1 bg-white rounded-xl md:rounded-2xl p-3 md:p-5 flex flex-col justify-between h-36 md:h-52">
           <h4 class="text-lg md:text-2xl font-bold text-black leading-5 md:leading-7">The Process<br>of Installing<br>Implants</h4>
@@ -147,6 +148,21 @@ function set(o){open=o;document.getElementById('mm').style.pointerEvents=o?'auto
  bt.className='absolute h-0.5 w-6 bg-black rounded-full transition-all duration-300 '+(o?'-rotate-45':'translate-y-2');
  document.body.style.overflow=o?'hidden':'';}
 b.onclick=()=>set(!open);document.getElementById('mmb').onclick=()=>set(false);
+}
+
+// smooth wheel: turns mouse-wheel notches and trackpad flicks into one gliding scroll (Lenis-style).
+// Only with a mouse or trackpad, never with reduced motion; any key, click or touch hands control back.
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!RM&&matchMedia('(pointer:fine)').matches){
+ const S={y:0,to:0,run:false,last:0},max=()=>document.documentElement.scrollHeight-innerHeight;
+ const tick=n=>{if(!S.run)return;const dt=S.last?Math.min(64,n-S.last):16.7;S.last=n;
+  S.y+=(S.to-S.y)*(1-Math.exp(-dt/110));if(Math.abs(S.to-S.y)<.4){S.y=S.to;S.run=false;}scrollTo(0,S.y);if(S.run)requestAnimationFrame(tick);};
+ addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||document.body.style.overflow==='hidden')return;
+  const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);e.preventDefault();
+  if(!S.run){S.y=S.to=scrollY;S.run=true;S.last=0;requestAnimationFrame(tick);}S.to=Math.min(max(),Math.max(0,S.to+d));},{passive:false});
+ const stop=()=>{S.run=false;};addEventListener('keydown',stop);addEventListener('pointerdown',stop);addEventListener('touchstart',stop,{passive:true});
+}
 }
 </script>
 </body>
